@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="DEBUG" packages="org.apache.logging.log4j">
     <Properties>
-        <Property name="log-path">C:/logs/</Property>
+        <Property name="log-path">D:/logs/</Property>
     </Properties>
     <Appenders>
         <!-- Console Appender with JSON Layout -->

@@ -2,10 +2,17 @@ package com.product.service;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 
 @SpringBootApplication
-//@EnableDiscoveryClient
+@EnableDiscoveryClient
+@EntityScan(basePackages ={"com.ms.entities"})
+@EnableJpaRepositories(basePackages = {
+		"com.ms.entities.*"
+})
 public class ServiceApplication {
 
 	public static void main(String[] args) {

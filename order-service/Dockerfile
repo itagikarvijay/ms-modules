@@ -1,6 +1,6 @@
 FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
-COPY target/order-service-0.0.1-SNAPSHOT.jar app.jar
+COPY target/order-service-1.0-SNAPSHOT.jar app.jar
 COPY ../opentelemetry-javaagent.jar /app/opentelemetry-javaagent.jar
 # Environment variables for OpenTelemetry
 ENV OTEL_SERVICE_NAME=order-service
@@ -9,5 +9,5 @@ ENV OTEL_METRICS_EXPORTER=none
 ENV OTEL_TRACES_EXPORTER=otlp
 
 # Run with agent attached
-ENTRYPOINT ["java", "-javaagent:/app/opentelemetry-javaagent.jar", "-jar", "app.jar"]
-#ENTRYPOINT ["java","-jar","app.jar"]
+#ENTRYPOINT ["java", "-javaagent:/app/opentelemetry-javaagent.jar", "-jar", "app.jar"]
+ENTRYPOINT ["java","-jar","app.jar"]
