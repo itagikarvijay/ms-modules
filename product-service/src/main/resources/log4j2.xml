@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="WARN" packages="org.apache.logging.log4j">
     <Properties>
-        <Property name="log-path">C:/logs/</Property>
+        <Property name="log-path">D:/logs/</Property>
     </Properties>
     <Appenders>
         <!-- Console Appender with JSON Layout -->
@@ -11,8 +11,8 @@
 
         <!-- Rolling File Appender -->
         <RollingFile name="RollingFileAppender"
-                     fileName="C:/logs/app1.log"
-                     filePattern="C:/logs/app-%d{yyyy-MM-dd}-%i.log.gz">
+                     fileName="D:/logs/app1.log"
+                     filePattern="D:/logs/app-%d{yyyy-MM-dd}-%i.log.gz">
             <JsonTemplateLayout eventTemplateUri="classpath:LogstashJsonEventLayoutV1.json"/>
             <Policies>
                 <OnStartupTriggeringPolicy minSize="1"/>

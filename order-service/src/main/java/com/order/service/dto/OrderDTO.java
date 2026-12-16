@@ -1,34 +1,31 @@
 package com.order.service.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.ms.entities.service.OrderStatus;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.util.Date;
+import java.math.BigDecimal;
+import java.util.List;
 
 @Setter
 @Getter
 @AllArgsConstructor
 public class OrderDTO {
 
-    private Long id;
-
-    private Date orderDate;
-
     private Long customerId;
 
-    private String status;
+    private OrderStatus status;
 
-    private int quantity;
+    private String currency;
 
-    @Override
-    public String toString () {
-        return "OrderDTO{" +
-                "id=" + id +
-                ", orderDate=" + orderDate +
-                ", customerId=" + customerId +
-                ", status='" + status + '\'' +
-                ", quantity=" + quantity +
-                '}';
-    }
+    private BigDecimal subtotalAmount;
+
+    private BigDecimal taxAmount;
+
+    private BigDecimal totalAmount;
+
+    @JsonProperty("orderDetails")
+    private List<OrderDetailDTO> orderDetails;
+
 }

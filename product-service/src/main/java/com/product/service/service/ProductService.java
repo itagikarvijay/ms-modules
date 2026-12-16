@@ -1,19 +1,16 @@
 package com.product.service.service;
 
-import com.product.service.controller.ProductController;
+import com.ms.entities.product.ProductDetailsDTO;
+import com.ms.entities.product.ProductRepository;
 import com.product.service.dto.ProductDTO;
-import com.product.service.repository.Product;
-import com.product.service.repository.ProductRepository;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
+import io.github.resilience4j.retry.annotation.Retry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
 
 @Service
 public class ProductService {
@@ -26,8 +23,21 @@ public class ProductService {
     }
 
 
-    public List<ProductDTO> getProducts(){
+    @CircuitBreaker(name = "productService", fallbackMethod = "fallback")
+    @Retry(name = "productService", fallbackMethod = "fallback")
+    @RateLimiter(
+            name = "productService",
+            fallbackMethod = "fallback")
+    public List<ProductDetailsDTO> getProducts(){
         logger.info ("Fetching all products from the database");
-        return productRepository.findAll().stream ().map (ProductMapper::toDTO).toList ();
+        try{
+            return productRepository.findAllProductDetails ().stream ().toList ();
+        } catch (Exception e) {
+            throw new RuntimeException("Products service is down");
+        }
+    }
+
+    public List<ProductDTO> fallback(Exception ex) {
+        return Collections.emptyList();
     }
 }

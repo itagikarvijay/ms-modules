@@ -1,6 +1,6 @@
 FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
-COPY target/product-service-0.0.1-SNAPSHOT.jar app.jar
+COPY target/product-service-1.0-SNAPSHOT.jar app.jar
 COPY ../opentelemetry-javaagent.jar /app/opentelemetry-javaagent.jar
 
 # Environment variables for OpenTelemetry
